@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Welcome to Trip Planner</h1>
+    {% if user.is_authenticated %}
+        <p>Hi {{ user.username }}, <a href="/trips/">view your trips</a>.</p>
+    {% else %}
+        <p>Please <a href="/auth/login/">log in</a> or <a href="/auth/signup/">sign up</a> to manage your trips.</p>
+    {% endif %}
+{% endblock content %}

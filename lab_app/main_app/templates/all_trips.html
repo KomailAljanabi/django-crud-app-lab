@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>My Trips</h1>
+  <ul>
+    {% for trip in trips %}
+      <li><a href="/trips/{{ trip.id }}/">{{ trip.destination }}</a> - {{ trip.start_date }}</li>
+    {% endfor %}
+  </ul>
+{% endblock content %}

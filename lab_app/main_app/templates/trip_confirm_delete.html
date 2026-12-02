@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Delete Trip</h1>
+    <p>Delete {{ trip.destination }} and all of its activities?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Yes, delete</button>
+    </form>
+    <a href="/trips/{{ trip.id }}/">Cancel</a>
+{% endblock content %}

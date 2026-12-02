@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if form.instance.id %}
+    <h1>Update Trip</h1>
+{% else %}
+    <h1>Create Trip</h1>
+{% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        {% if form.instance.id %}
+            <button type="submit">Update Trip</button>
+        {% else %}
+            <button type="submit">Create Trip</button>
+        {% endif %}
+    </form>
+{% endblock content %}

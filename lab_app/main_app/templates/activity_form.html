@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if form.instance.id %}
+    <h1>Update Activity</h1>
+{% else %}
+    <h1>Create Activity</h1>
+{% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        {% if form.instance.id %}
+            <button type="submit">Update Activity</button>
+        {% else %}
+            <button type="submit">Create Activity</button>
+        {% endif %}
+    </form>
+{% endblock content %}

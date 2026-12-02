@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>{{ trip.destination }}</h1>
+    <p>Start date: {{ trip.start_date }}</p>
+    <a href="/trips/{{ trip.id }}/update/">Update Trip</a>
+    <a href="/trips/{{ trip.id }}/delete/">Delete Trip</a>
+
+    <h2>Activities</h2>
+    <a href="/trips/{{ trip.id }}/activities/create/">Add Activity</a>
+    <ul>
+    {% for activity in trip.activity_set.all %}
+        <li>
+            {{ activity.name }} - {% if activity.is_done %}Done{% else %}Not done{% endif %}
+            <a href="/activities/{{ activity.id }}/update/">Update</a>
+            <a href="/activities/{{ activity.id }}/delete/">Delete</a>
+        </li>
+    {% endfor %}
+    </ul>
+{% endblock content %}
